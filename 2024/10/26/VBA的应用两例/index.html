@@ -1,0 +1,888 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+  
+  
+  <meta name="description" content="VBA应用两例与思考 可能是公众号更新频率太低，所以触发了平台的一些机制，所以最近的几篇powerbi文章都被推荐了。  本期更新两个VBA问题的思路以及其中案例关于EXCEL 和Powerbi的应用思考。 案例1 VBA如何搭配windows计划任务来实现自动化背景目前我有一个已经写好的excel和VBA程序，这个程序可以实现数据刷新以及自动发送邮件的功能。不足之处是，我必须打开excel手动运">
+<meta property="og:type" content="article">
+<meta property="og:title" content="VBA的应用两例">
+<meta property="og:url" content="http://example.com/2024/10/26/VBA%E7%9A%84%E5%BA%94%E7%94%A8%E4%B8%A4%E4%BE%8B/index.html">
+<meta property="og:site_name" content="Hexo">
+<meta property="og:description" content="VBA应用两例与思考 可能是公众号更新频率太低，所以触发了平台的一些机制，所以最近的几篇powerbi文章都被推荐了。  本期更新两个VBA问题的思路以及其中案例关于EXCEL 和Powerbi的应用思考。 案例1 VBA如何搭配windows计划任务来实现自动化背景目前我有一个已经写好的excel和VBA程序，这个程序可以实现数据刷新以及自动发送邮件的功能。不足之处是，我必须打开excel手动运">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://img.gooday.press/blog-img202410261133256.png">
+<meta property="og:image" content="https://img.gooday.press/blog-img202410261319997.png">
+<meta property="og:image" content="https://img.gooday.press/blog-img202410261332670.png">
+<meta property="article:published_time" content="2024-10-26T03:14:15.000Z">
+<meta property="article:modified_time" content="2026-12-13T01:44:26.421Z">
+<meta property="article:author" content="John Doe">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:image" content="https://img.gooday.press/blog-img202410261133256.png">
+  
+  <meta name="author" content="Cemon_Liu">
+  <link rel="canonical" href="http://example.com/2024/10/26/VBA%E7%9A%84%E5%BA%94%E7%94%A8%E4%B8%A4%E4%BE%8B/">
+  <title>VBA的应用两例 | Keep Learning</title>
+  
+<link rel="stylesheet" href="/css/style.css">
+
+  
+    <link rel="shortcut icon" href="/images/logo.svg">
+  
+  
+<link rel="stylesheet" href="/font/css/fontawesome.min.css">
+
+  
+<link rel="stylesheet" href="/font/css/regular.min.css">
+
+  
+<link rel="stylesheet" href="/font/css/solid.min.css">
+
+  
+<link rel="stylesheet" href="/font/css/brands.min.css">
+
+  
+  <script>
+    (function () {
+      let theme = localStorage.getItem('KEEP-THEME-STATUS');
+      let classname = "";
+      if (!theme || (JSON.parse(theme).isAutoTheme)){
+        classname = (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) ? "dark-mode" : "light-mode";
+      }
+      else{
+        classname = JSON.parse(theme).isDark ? "dark-mode" : "light-mode";
+      }
+      document.documentElement.classList.add(classname);
+    })();
+  </script>
+  <script class="keep-theme-configurations">
+    const KEEP = window.KEEP || {}
+    KEEP.hexo_config = {"hostname":"example.com","root":"/","language":"zh-CN"}
+    KEEP.theme_config = {"base_info":{"primary_color":"#0066cc","title":"Keep Learning","author":"Cemon_Liu","avatar":"/images/avatar.svg","logo":"/images/logo.svg","favicon":"/images/logo.svg"},"menu":{"home":"/","archives":"/archives/","categories":"/categories/      || fa-solid fa-layer-group","links":"/links/                || fa-solid fa-link","about":"/about/                || fa-solid fa-user-graduate"},"first_screen":{"enable":false,"background_img":"/images/bg.svg","background_img_dark":"/images/bg.svg","description":"Keep writing and Keep loving.","hitokoto":true},"social_contact":{"enable":false,"links":{"github":"https://github.com/cemonliu","weixin":"https://img.gooday.press/blog-img202407261036331.jpg","qq":null,"weibo":null,"zhihu":null,"twitter":null,"x":null,"facebook":null,"email":"cemonliu@gmail.com"}},"scroll":{"progress_bar":true,"percent":true,"hide_header":true},"home":{"announcement":null,"category":false,"tag":false,"post_datetime":"created"},"post":{"author_badge":{"enable":true,"level_badge":true,"custom_badge":["One","Two","Three"]},"word_count":{"wordcount":true,"min2read":true},"datetime_format":"YYYY-MM-DD HH:mm:ss","copyright_info":false,"share":true,"reward":{"enable":false,"img_link":null,"text":null,"icon":null}},"code_block":{"tools":{"enable":true,"style":"mac"},"highlight_theme":"default"},"toc":{"enable":true,"number":true,"expand_all":true,"init_open":true,"layout":"right"},"website_count":{"busuanzi_count":{"enable":true,"site_uv":true,"site_pv":true,"page_pv":true}},"local_search":{"enable":true,"preload":true},"comment":{"enable":true,"use":"twikoo","valine":{"appid":null,"appkey":null,"server_urls":null,"placeholder":null},"gitalk":{"github_id":null,"github_admins":null,"repository":null,"client_id":null,"client_secret":null,"proxy":null},"twikoo":{"env_id":"https://twikoo.gooday.press","region":null,"version":"1.6.39"},"waline":{"server_url":null,"reaction":false,"version":"3.3.2"},"giscus":{"repo":null,"repo_id":null,"category":"Announcements","category_id":null,"reactions_enabled":false},"artalk":{"server":null},"disqus":{"shortname":null}},"rss":{"enable":false},"lazyload":{"enable":true},"cdn":{"enable":false,"provider":"cdnjs"},"pjax":{"enable":false},"footer":{"since":2020,"word_count":true,"site_deploy":{"enable":false,"provider":"github","url":null},"record":{"enable":false,"list":[{"code":null,"link":null}]}},"inject":{"enable":false,"css":[null],"js":[null]},"root":"","search_db_path":"keep-search.json","source_data":{"links":[{"title":"大佬们"},{"name":"XPoet","link":"https://xpoet.cn/","description":"所有命运的馈赠，早已在暗中标好价格。","avatar":"https://cdn.jsdelivr.net/gh/XPoet/image-hosting@master/common-use/avatar.jpg"},{"name":"不知名艺术家","link":"https://jinzhanqi.com/","description":"love artist, love code.","avatar":"https://s3.ax1x.com/2020/11/17/DVvkB4.jpg"},{"name":"爱·绮梦","link":"https://x.iqimeng.com/","description":"学而时习之 不亦说乎","avatar":"https://x.iqimeng.com/images/avatar.jpg"},{"name":"MurphyChen","link":"https://mphy.gitee.io","description":"与其临渊羡鱼，不如退而结网。","avatar":"https://cdn.jsdelivr.net/gh/hacker-c/Picture-Bed@main/avatar.jpg"},{"name":"LINUX DO","link":"https://linux.do/?source=https://blog_gooday_press","description":"新的理想型社区","avatar":"https://img.gooday.press/blog-img202411091528529.png"}]},"version":"4.5.0"}
+    KEEP.language_ago = {"second":"%s 秒前","minute":"%s 分钟前","hour":"%s 小时前","day":"%s 天前","week":"%s 周前","month":"%s 个月前","year":"%s 年前"}
+    KEEP.language_code_block = {"copy":"复制代码","copied":"已复制","fold":"折叠代码块","folded":"已折叠"}
+    KEEP.language_copy_copyright = {"copy":"复制版权信息","copied":"已复制","title":"原文标题","author":"原文作者","link":"原文链接"}
+  </script>
+<meta name="generator" content="Hexo 7.3.0"></head>
+
+
+<body>
+<div class="progress-bar-container">
+  
+    <span class="scroll-progress-bar"></span>
+  
+
+  
+</div>
+
+
+
+<main class="page-container border-box">
+  <!-- home first screen  -->
+  
+
+  <!-- page content -->
+  <div class="page-main-content border-box">
+    <div class="page-main-content-top">
+      
+<header class="header-wrapper">
+
+  <div class="border-box header-content">
+    <div class="left flex-start border-box">
+      
+        <a class="logo-image border-box" href="/">
+          <img src="/images/logo.svg">
+        </a>
+      
+      <a class="site-name border-box" href="/">
+        Keep Learning
+      </a>
+    </div>
+
+    <div class="right border-box">
+      <div class="pc border-box">
+        <ul class="menu-list border-box">
+          
+            
+            <li class="menu-item flex-start border-box">
+              <a class="menu-text-color border-box" href="/">
+                
+                首页
+                
+              </a>
+              
+            </li>
+          
+            
+            <li class="menu-item flex-start border-box">
+              <a class="menu-text-color border-box" href="/archives/">
+                
+                归档
+                
+              </a>
+              
+            </li>
+          
+            
+            <li class="menu-item flex-start border-box">
+              <a class="menu-text-color border-box" href="/categories/">
+                
+                  <i class="menu-text-color menu-icon fa-solid fa-layer-group"></i>
+                
+                分类
+                
+              </a>
+              
+            </li>
+          
+            
+            <li class="menu-item flex-start border-box">
+              <a class="menu-text-color border-box" href="/links/">
+                
+                  <i class="menu-text-color menu-icon fa-solid fa-link"></i>
+                
+                友链
+                
+              </a>
+              
+            </li>
+          
+            
+            <li class="menu-item flex-start border-box">
+              <a class="menu-text-color border-box" href="/about/">
+                
+                  <i class="menu-text-color menu-icon fa-solid fa-user-graduate"></i>
+                
+                关于
+                
+              </a>
+              
+            </li>
+          
+          
+            <li class="menu-item search search-popup-trigger">
+              <i class="menu-text-color fas search fa-search"></i>
+            </li>
+          
+        </ul>
+      </div>
+      <div class="mobile border-box flex-start">
+        
+          <div class="icon-item search search-popup-trigger"><i class="fas fa-search"></i></div>
+        
+        <div class="icon-item menu-bar">
+          <div class="menu-bar-middle"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="header-drawer">
+    <ul class="drawer-menu-list border-box">
+      
+        
+        <li class="drawer-menu-item border-box not-sub-menu">
+          <label class="drawer-menu-label border-box">
+            <a class="drawer-menu-text-color left-side flex-start border-box" href="/">
+              
+              首页
+            </a>
+            
+          </label>
+          
+        </li>
+      
+        
+        <li class="drawer-menu-item border-box not-sub-menu">
+          <label class="drawer-menu-label border-box">
+            <a class="drawer-menu-text-color left-side flex-start border-box" href="/archives/">
+              
+              归档
+            </a>
+            
+          </label>
+          
+        </li>
+      
+        
+        <li class="drawer-menu-item border-box not-sub-menu">
+          <label class="drawer-menu-label border-box">
+            <a class="drawer-menu-text-color left-side flex-start border-box" href="/categories/">
+              
+                <span class="menu-icon-wrap border-box flex-center">
+                  <i class="drawer-menu-text-color menu-icon fa-solid fa-layer-group"></i>
+                </span>
+              
+              分类
+            </a>
+            
+          </label>
+          
+        </li>
+      
+        
+        <li class="drawer-menu-item border-box not-sub-menu">
+          <label class="drawer-menu-label border-box">
+            <a class="drawer-menu-text-color left-side flex-start border-box" href="/links/">
+              
+                <span class="menu-icon-wrap border-box flex-center">
+                  <i class="drawer-menu-text-color menu-icon fa-solid fa-link"></i>
+                </span>
+              
+              友链
+            </a>
+            
+          </label>
+          
+        </li>
+      
+        
+        <li class="drawer-menu-item border-box not-sub-menu">
+          <label class="drawer-menu-label border-box">
+            <a class="drawer-menu-text-color left-side flex-start border-box" href="/about/">
+              
+                <span class="menu-icon-wrap border-box flex-center">
+                  <i class="drawer-menu-text-color menu-icon fa-solid fa-user-graduate"></i>
+                </span>
+              
+              关于
+            </a>
+            
+          </label>
+          
+        </li>
+      
+    </ul>
+  </div>
+
+  <div class="window-mask"></div>
+
+</header>
+
+
+    </div>
+
+    <div class="page-main-content-middle border-box">
+
+      <div class="main-content border-box">
+        
+
+          
+<div class="fade-in-down-animation">
+  <div class="post-page-container border-box">
+    <div class="post-content-container border-box">
+      
+
+      <div class="post-content-bottom border-box">
+        
+          <div class="post-title">
+            VBA的应用两例
+          </div>
+        
+
+        
+          <div class="post-header border-box">
+            
+              <div class="avatar-box border-box">
+                <img src="/images/avatar.svg">
+              </div>
+            
+            <div class="info-box">
+              <div class="author border-box">
+                <span class="name">Cemon_Liu</span>
+                
+                  <span class="author-badge">Lv5</span>
+                
+              </div>
+              <div class="meta-info border-box">
+                
+
+<div class="post-meta-info-container border-box post">
+  <div class="post-meta-info border-box">
+    
+
+    
+      <span class="meta-info-item post-create-date">
+        <i class="icon fa-solid fa-calendar-plus"></i>&nbsp;
+        <span class="datetime">2024-10-26 11:14:15</span>
+      </span>
+
+      
+        <span class="meta-info-item post-update-date">
+          <i class="icon fa-solid fa-file-pen"></i>&nbsp;
+          <span class="datetime" data-updated="Sun Dec 13 2026 09:44:26 GMT+0800">2026-12-13 09:44:26</span>
+        </span>
+      
+    
+
+    
+      <span class="meta-info-item post-category border-box"><i class="icon fas fa-folder"></i>&nbsp;
+        <ul class="post-category-ul">
+          
+              <li class="category-item"><a href="/categories/%E6%8A%80%E6%9C%AF%E5%88%86%E4%BA%AB/">技术分享</a></li>
+            
+          
+        </ul>
+      </span>
+    
+
+    
+
+    
+    
+    
+      <span class="meta-info-item post-min2read">
+        <i class="icon fas fa-clock"></i>&nbsp;<span>4 分钟</span>
+      </span>
+    
+    
+      <span class="meta-info-item post-pv">
+        <i class="icon fas fa-eye"></i>&nbsp;<span id="busuanzi_value_page_pv"></span>
+      </span>
+    
+  </div>
+
+  
+</div>
+
+              </div>
+            </div>
+          </div>
+        
+
+        <div class="post-content keep-markdown-body ">
+          
+
+          
+            <h2 id="VBA应用两例与思考"><a href="#VBA应用两例与思考" class="headerlink" title="VBA应用两例与思考"></a>VBA应用两例与思考</h2><blockquote>
+<p>可能是公众号更新频率太低，所以触发了平台的一些机制，所以最近的几篇powerbi文章都被推荐了。</p>
+</blockquote>
+<p>本期更新两个VBA问题的思路以及其中案例关于EXCEL 和Powerbi的应用思考。</p>
+<h3 id="案例1-VBA如何搭配windows计划任务来实现自动化"><a href="#案例1-VBA如何搭配windows计划任务来实现自动化" class="headerlink" title="案例1 VBA如何搭配windows计划任务来实现自动化"></a>案例1 VBA如何搭配windows计划任务来实现自动化</h3><h4 id="背景"><a href="#背景" class="headerlink" title="背景"></a>背景</h4><p>目前我有一个已经写好的excel和VBA程序，这个程序可以实现数据刷新以及自动发送邮件的功能。不足之处是，我必须打开excel手动运行宏。所以我希望配置到windows计划任务里面去，然后设置成每天或每周可以自动执行。</p>
+<h4 id="思路分析"><a href="#思路分析" class="headerlink" title="思路分析"></a>思路分析</h4><p>VBA有个函数是<code>workbook.open()</code>,他的作用是在文件打开时，要运行的东西。所以我们可以将这些宏放到这里面去运行。然后写一个bat文件，调用计划任务来执行。<br><img  
+                       lazyload
+                       alt="image"
+                       data-src="https://img.gooday.press/blog-img202410261133256.png"
+                       
+                 ><br>这里有一个问题，如果我们在宏执行了自动关闭，并且将文件发送给其他人时，文件会打开运行后 就自动关闭。接收的人可能根本看不到具体内容。</p>
+<p><strong>解决方案</strong>是我们可以用另外一个excel来做中转，即 计划任务➡bat➡中转excel➡实际执行的excel 的流程，然后最后关闭所有的文件。<br>相关的代码如下：<br>bat脚本，调用excel</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">@echo off</span><br><span class="line">start &quot;&quot; &quot;C:\Program Files\Microsoft Office\root\Office16\EXCEL.EXE&quot; &quot;C:\Users\ttt\Desktop\run.xlsm&quot;</span><br></pre></td></tr></table></figure>
+
+<p>中转excel宏</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br></pre></td><td class="code"><pre><span class="line">Private Sub Workbook_Open()</span><br><span class="line">    Workbooks.Open &quot;C:\Users\ttt\Desktop\test.xlsm&quot;</span><br><span class="line">    Application.DisplayAlerts = False</span><br><span class="line">    &#x27;调用实际的宏来执行</span><br><span class="line">    Application.Run &quot;&#x27;test.xlsm&#x27;!filldata&quot;</span><br><span class="line">    ActiveWorkbook.Save</span><br><span class="line">    &#x27;运行完关闭整个excel程序</span><br><span class="line">    Application.Quit</span><br><span class="line">    Application.DisplayAlerts = True</span><br><span class="line">End Sub</span><br></pre></td></tr></table></figure>
+<p>实际执行的范例宏</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><span class="line">Sub filldata()</span><br><span class="line">Application.DisplayAlerts = False</span><br><span class="line">Range(&quot;A1&quot;) = 1</span><br><span class="line">Application.DisplayAlerts = True</span><br><span class="line">End Sub</span><br></pre></td></tr></table></figure>
+<p>在我们调用过程中，可以将需要的宏都在这一个sub里面进行引用。</p>
+<h3 id="案例2-VBA如何实现创建枢纽分析表并格式化4"><a href="#案例2-VBA如何实现创建枢纽分析表并格式化4" class="headerlink" title="案例2 VBA如何实现创建枢纽分析表并格式化4"></a>案例2 VBA如何实现创建枢纽分析表并格式化4</h3><h4 id="背景-1"><a href="#背景-1" class="headerlink" title="背景"></a>背景</h4><p>有人提到希望使用宏去将数据切分成不同的文件，然后将切分完的数据进行枢纽分析。切分数据，其实逻辑就很简单，无非就是筛选，复制，新建文件，粘贴保存。而使用VBA创建枢纽分析表，还需要对条件进行不同的筛选。这个属于之前未研究的部分。</p>
+<h4 id="具体实现"><a href="#具体实现" class="headerlink" title="具体实现"></a>具体实现</h4><p>在搜索和相关资料后，实现的具体步骤如下。我们做一个demo数据。分别有三列。</p>
+<table>
+<thead>
+<tr>
+<th>date</th>
+<th>name</th>
+<th>cost</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>202401</td>
+<td>abc</td>
+<td>10</td>
+</tr>
+<tr>
+<td>202402</td>
+<td>def</td>
+<td>20</td>
+</tr>
+</tbody></table>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br><span class="line">29</span><br></pre></td><td class="code"><pre><span class="line">Sub create()</span><br><span class="line"></span><br><span class="line">Dim pvtCache As PivotCache</span><br><span class="line">Dim pvt As pivotTable</span><br><span class="line">Set wks = Worksheets.Add</span><br><span class="line"></span><br><span class="line">Set pvtCache = ActiveWorkbook.PivotCaches.create(SourceType:=xlDatabase, SourceData:=Sheets(&quot;raw&quot;).Range(&quot;A1:C7&quot;))</span><br><span class="line">Set pvt = pvtCache.CreatePivotTable(TableDestination:=wks.Range(&quot;A3&quot;), DefaultVersion:=xlPivotTableVersion12)</span><br><span class="line">With pvt</span><br><span class="line">    With .PivotFields(&quot;date&quot;)</span><br><span class="line">    .Orientation = xlRowField  &#x27;添加到行</span><br><span class="line">    .Position = 1</span><br><span class="line">    End With</span><br><span class="line"></span><br><span class="line">    </span><br><span class="line">    With .PivotFields(&quot;name&quot;)</span><br><span class="line">        .Orientation = xlColumnField  &#x27;添加到列</span><br><span class="line">        .Position = 1</span><br><span class="line">    End With</span><br><span class="line">    </span><br><span class="line">    With .PivotFields(&quot;cost&quot;)</span><br><span class="line">        .Orientation = xlPageField  &#x27;添加到筛选</span><br><span class="line">        .Position = 1</span><br><span class="line">    End With</span><br><span class="line"></span><br><span class="line"> .AddDataField .PivotFields(&quot;cost&quot;), &quot;cost total&quot;, xlSum</span><br><span class="line">End With</span><br><span class="line">End Sub</span><br><span class="line"></span><br></pre></td></tr></table></figure>
+<p>在实现过程中，刚开始会一直报错，有部分原因是这个pvtcache问题。可以关闭excel重新打开运行。<br>另外，针对一些样式设置。  下面的语法，可以取消层级的统计和重复显示这个数据（类似tabular）。<br><img  
+                       lazyload
+                       alt="image"
+                       data-src="https://img.gooday.press/blog-img202410261319997.png"
+                       
+                 ></p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br></pre></td><td class="code"><pre><span class="line">With .PivotFields(&quot;cost&quot;)</span><br><span class="line">   .Orientation = xlRowField</span><br><span class="line">   .LayoutForm = xlTabular</span><br><span class="line">   .RepeatLabels = True</span><br><span class="line">    .Subtotals _</span><br><span class="line">   = Array(False, False, False, False, False, False, False, False, False, False, False, False _</span><br><span class="line">   )</span><br><span class="line">   End With</span><br></pre></td></tr></table></figure>
+
+<h3 id="数据处理的反思"><a href="#数据处理的反思" class="headerlink" title="数据处理的反思"></a>数据处理的反思</h3><p>在过去一段时间，我们在分析数据时往往依赖于EXCEL公式和VBA处理。当后面接触了Python和powerbi,慢慢就进行了一些转变。自动化数据处理部分开始使用python搭配windows计划任务来实现，而展示部分使用powerbi来实现。</p>
+<p>这样的好处是什么呢？就像上面的枢纽分析表一样，我们用powerbi可能很快就搭建好一个矩阵，放置上对应的筛选器就可以了。如果需要权限限制，我们配上对应的角色控制。而用VBA，往往要写代码，debug很久。很难做到低代码实现。<br>如下图，可以配置不同的账户，不同的权限。<br><img  
+                       lazyload
+                       alt="image"
+                       data-src="https://img.gooday.press/blog-img202410261332670.png"
+                        alt="Powerbi user role"
+                 ><br>而自动化Python呢，有各种成熟的库供我们调用，数据的处理速度也要快很多。所以我渐渐的减少VBA的使用频率。当然VBA有其本身的优势，就是无需额外安装，直接就可以调用。但是从目前的趋势来看，微软也慢慢将python加到excel编辑环境里面来了。</p>
+<p>最后要说的是，工具虽然便利，同样还要看最终的需求，就像我推荐了半天powerbi，然后客户或者老板就要看excel。那也只能慢慢研究。<strong>多备几个锤子，哪个能砸的了钉子就用哪个砸。</strong></p>
+
+          
+        </div>
+
+        
+
+        <div class="post-bottom-tags-and-share border-box">
+          <div>
+            
+          </div>
+          <div>
+            
+              <div class="post-share-container border-box">
+  <ul class="share-list-wrap border-box">
+    <li class="qq share-item border-box flex-center tooltip"
+      data-tooltip-content="分享到 QQ"
+    >
+      <i class="fa-brands fa-qq"></i>
+    </li>
+    <li class="wechat share-item border-box flex-center tooltip tooltip-img"
+      data-tooltip-content="分享到微信"
+      data-tooltip-img-tip="微信扫一扫"
+      data-tooltip-img-style="background-color: #fff; top: -10px; padding: 0.6rem 0.6rem 0.1rem 0.6rem;"
+    >
+      <i class="fa-brands fa-weixin"></i>
+    </li>
+    <li class="weibo share-item border-box flex-center tooltip"
+      data-tooltip-content="分享到微博"
+    >
+      <i class="fa-brands fa-weibo"></i>
+    </li>
+  </ul>
+</div>
+
+            
+          </div>
+        </div>
+
+        
+
+        
+          <div class="post-nav border-box">
+            
+              <div class="prev-post">
+                <a class="prev"
+                  rel="prev"
+                  href="/2024/11/15/%E5%91%BD%E8%BF%90%E7%9A%84%E9%BD%BF%E8%BD%AE%E5%BC%80%E5%A7%8B%E6%97%8B%E8%BD%AC/"
+                  title="命运的齿轮开始旋转"
+                >
+                  <span class="left arrow-icon flex-center">
+                    <i class="fas fa-chevron-left"></i>
+                  </span>
+                  <span class="title flex-center">
+                    <span class="post-nav-title-item text-ellipsis">命运的齿轮开始旋转</span>
+                    <span class="post-nav-item">上一篇</span>
+                  </span>
+                </a>
+              </div>
+            
+            
+              <div class="next-post">
+                <a class="next"
+                  rel="next"
+                  href="/2024/10/12/PowerBI-%E5%BB%BA%E6%A8%A1%E5%8F%8D%E6%80%9D/"
+                  title="PowerBI-建模反思"
+                >
+                  <span class="title flex-center">
+                    <span class="post-nav-title-item text-ellipsis">PowerBI-建模反思</span>
+                    <span class="post-nav-item">下一篇</span>
+                  </span>
+                  <span class="right arrow-icon flex-center">
+                    <i class="fas fa-chevron-right"></i>
+                  </span>
+                </a>
+              </div>
+            
+          </div>
+        
+
+        
+          
+
+
+  <div class="comments-container border-box">
+    <div id="comments-anchor" class="comment-area-title border-box">
+      <i class="fas fa-comments"></i>&nbsp;评论
+    </div>
+    <div class="comment-plugin-fail border-box">
+  <span class="fail-tip">评论插件加载失败</span>
+  <button class="reload keep-button">点击重新加载</button>
+</div>
+<div class="comment-plugin-loading flex-center border-box">
+  <i class="loading-icon fa-solid fa-spinner fa-spin"></i>
+  <span class="load-tip">正在加载评论插件</span>
+</div>
+<script data-pjax>
+  window.KeepCommentPlugin = {}
+  window.KeepCommentPlugin.hideLoading = () => {
+    const cplDom = document.querySelector('.comments-container .comment-plugin-loading')
+    cplDom.style.display = 'none'
+  }
+  window.KeepCommentPlugin.loadFailHandle = () => {
+    window.KeepCommentPlugin.hideLoading()
+    const cpfDom = document.querySelector('.comments-container .comment-plugin-fail')
+    cpfDom.style.display = 'flex'
+    cpfDom.querySelector('.reload').addEventListener('click', () => {
+      window.location.reload()
+    })
+  }
+</script>
+
+    
+      
+
+  <div class="twikoo-container">
+    <div id="twikoo-comment"></div>
+    <script 
+      src="//cdn.jsdelivr.net/npm/twikoo@1.6.39/dist/twikoo.all.min.js"
+      async
+      onerror="window.KeepCommentPlugin.loadFailHandle()"
+    ></script>
+    <script 
+      async
+      onerror="window.KeepCommentPlugin.loadFailHandle()"
+    >
+      window.KeepCommentPlugin.initTwikoo = () => {
+        if (window?.twikoo) {
+          twikoo.init({
+            el: '#twikoo-comment',
+            envId: 'https://twikoo.gooday.press',
+            region: '',
+            lang: 'zh-CN' || 'zh-CN'
+          })
+          window.KeepCommentPlugin.hideLoading()
+        } else {
+          setTimeout(() => {
+            window.KeepCommentPlugin.initTwikoo()
+          }, 1000)
+        }
+      }
+
+      if ('false' === 'true') {
+        setTimeout(() => {
+          window.KeepCommentPlugin.initTwikoo()
+        }, 1200)
+      } else {
+        window.addEventListener('DOMContentLoaded', window.KeepCommentPlugin.initTwikoo)
+      }
+    </script>
+  </div>
+
+
+    
+  </div>
+
+
+
+
+
+        
+      </div>
+    </div>
+
+    
+      <div class="pc-post-toc right-toc">
+        <div class="post-toc-wrap border-box">
+  <div class="post-toc border-box">
+    <ol class="nav"><li class="nav-item nav-level-2"><a class="nav-link" href="#VBA%E5%BA%94%E7%94%A8%E4%B8%A4%E4%BE%8B%E4%B8%8E%E6%80%9D%E8%80%83"><span class="nav-number">1.</span> <span class="nav-text">VBA应用两例与思考</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#%E6%A1%88%E4%BE%8B1-VBA%E5%A6%82%E4%BD%95%E6%90%AD%E9%85%8Dwindows%E8%AE%A1%E5%88%92%E4%BB%BB%E5%8A%A1%E6%9D%A5%E5%AE%9E%E7%8E%B0%E8%87%AA%E5%8A%A8%E5%8C%96"><span class="nav-number">1.1.</span> <span class="nav-text">案例1 VBA如何搭配windows计划任务来实现自动化</span></a><ol class="nav-child"><li class="nav-item nav-level-4"><a class="nav-link" href="#%E8%83%8C%E6%99%AF"><span class="nav-number">1.1.1.</span> <span class="nav-text">背景</span></a></li><li class="nav-item nav-level-4"><a class="nav-link" href="#%E6%80%9D%E8%B7%AF%E5%88%86%E6%9E%90"><span class="nav-number">1.1.2.</span> <span class="nav-text">思路分析</span></a></li></ol></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E6%A1%88%E4%BE%8B2-VBA%E5%A6%82%E4%BD%95%E5%AE%9E%E7%8E%B0%E5%88%9B%E5%BB%BA%E6%9E%A2%E7%BA%BD%E5%88%86%E6%9E%90%E8%A1%A8%E5%B9%B6%E6%A0%BC%E5%BC%8F%E5%8C%964"><span class="nav-number">1.2.</span> <span class="nav-text">案例2 VBA如何实现创建枢纽分析表并格式化4</span></a><ol class="nav-child"><li class="nav-item nav-level-4"><a class="nav-link" href="#%E8%83%8C%E6%99%AF-1"><span class="nav-number">1.2.1.</span> <span class="nav-text">背景</span></a></li><li class="nav-item nav-level-4"><a class="nav-link" href="#%E5%85%B7%E4%BD%93%E5%AE%9E%E7%8E%B0"><span class="nav-number">1.2.2.</span> <span class="nav-text">具体实现</span></a></li></ol></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E6%95%B0%E6%8D%AE%E5%A4%84%E7%90%86%E7%9A%84%E5%8F%8D%E6%80%9D"><span class="nav-number">1.3.</span> <span class="nav-text">数据处理的反思</span></a></li></ol></li></ol>
+  </div>
+</div>
+
+      </div>
+    
+  </div>
+</div>
+
+
+        
+      </div>
+    </div>
+
+    <div class="page-main-content-bottom border-box">
+      
+<footer class="footer border-box">
+  <div class="copyright-info info-item">
+  &copy;&nbsp;<span>2020</span>&nbsp;-&nbsp;2026
+  
+      &nbsp;<i class="fas fa-heart icon-animate"></i>&nbsp;&nbsp;<a href="/">Cemon_Liu</a>
+    
+  </div>
+
+  <div class="theme-info info-item">
+    由&nbsp;<a target="_blank" href="https://hexo.io">Hexo</a>&nbsp;驱动&nbsp;&&nbsp;主题&nbsp;<a class="keep-version" target="_blank" href="https://github.com/XPoet/hexo-theme-keep">Keep</a>
+  </div>
+
+  
+
+  
+    <div class="count-info info-item">
+      
+        <span class="count-item border-box word">
+          <span class="item-type border-box">总字数</span>
+          <span class="item-value border-box word">56k</span>
+        </span>
+      
+
+      
+        <span class="count-item border-box uv">
+          <span class="item-type border-box">访客数</span>
+          <span class="item-value border-box uv" id="busuanzi_value_site_uv"></span>
+        </span>
+      
+
+      
+        <span class="count-item border-box pv">
+          <span class="item-type border-box">访问量</span>
+          <span class="item-value border-box pv" id="busuanzi_value_site_pv"></span>
+        </span>
+      
+    </div>
+  
+
+  
+</footer>
+
+    </div>
+  </div>
+
+  <!-- post tools -->
+  
+    <div class="post-tools right-toc">
+      <div class="post-tools-container border-box">
+  <ul class="post-tools-list border-box">
+    <!-- PC encrypt again -->
+    
+
+    <!-- PC TOC show toggle -->
+    
+      <li class="tools-item flex-center toggle-show-toc">
+        <i class="fas fa-list"></i>
+      </li>
+    
+
+    <!-- PC go comment -->
+    
+      <li class="tools-item flex-center go-to-comments">
+        <i class="fas fa-comment"></i>
+        <span class="post-comments-count"></span>
+      </li>
+    
+
+    <!-- PC full screen -->
+    <li class="tools-item flex-center full-screen">
+      <i class="fa-solid fa-expand"></i>
+    </li>
+  </ul>
+</div>
+
+    </div>
+  
+
+  <!-- side tools -->
+  <div class="side-tools">
+    <div class="side-tools-container border-box ">
+  <ul class="side-tools-list side-tools-show-handle border-box">
+    <li class="tools-item tool-font-adjust-plus flex-center">
+      <i class="fas fa-search-plus"></i>
+    </li>
+
+    <li class="tools-item tool-font-adjust-minus flex-center">
+      <i class="fas fa-search-minus"></i>
+    </li>
+
+    <!-- toggle chinese -->
+    
+      <li class="tools-item tool-toggle-chinese flex-center">
+        <button type="button"
+            data-native-script="cn"
+            data-opencc-src="/js/libs/opencc.full.js"
+            data-label-cn="切换为简体中文"
+            data-label-tw="切换为繁体中文"
+            data-label-error="简繁转换加载失败，点击重试"
+        >
+          繁
+        </button>
+      </li>
+    
+
+    <!-- toggle mode -->
+    
+      <li class="tools-item tool-toggle-theme-mode flex-center">
+        <i class="fas fa-moon"></i>
+      </li>
+    
+
+    <!-- rss -->
+    
+
+    <!-- to bottom -->
+    <li class="tools-item tool-scroll-to-bottom flex-center">
+      <i class="fas fa-arrow-down"></i>
+    </li>
+  </ul>
+
+  <ul class="exposed-tools-list border-box">
+    
+      <li class="tools-item toggle-show-toc-tablet flex-center">
+        <i class="fas fa-list"></i>
+      </li>
+    
+
+    
+      <li class="tools-item go-to-comments-tablet flex-center">
+        <i class="fas fa-comment"></i>
+      </li>
+    
+
+    <li class="tools-item tool-toggle-show flex-center">
+      <i class="fas fa-cog fa-spin"></i>
+    </li>
+
+    <li class="tools-item tool-scroll-to-top flex-center show-arrow">
+      <i class="arrow fas fa-arrow-up"></i>
+      <span class="percent"></span>
+    </li>
+  </ul>
+</div>
+
+  </div>
+
+  <!-- image mask -->
+  <div class="zoom-in-image-mask">
+  <img class="zoom-in-image">
+</div>
+
+
+  <!-- local search -->
+  
+    <div class="search-pop-overlay">
+  <div class="popup search-popup">
+    <div class="search-header">
+      <span class="search-input-field-pre">
+      <i class="fas fa-keyboard"></i>
+      </span>
+      <div class="search-input-container">
+        <input autocomplete="off"
+            autocorrect="off"
+            autocapitalize="off"
+            placeholder="搜索..."
+            spellcheck="false"
+            type="search"
+            class="search-input"
+        >
+      </div>
+      <span class="close-popup-btn">
+        <i class="fas fa-times"></i>
+      </span>
+    </div>
+    <div id="search-result">
+      <div id="no-result">
+        <i class="fas fa-spinner fa-pulse fa-5x fa-fw"></i>
+      </div>
+    </div>
+  </div>
+</div>
+
+  
+
+  <!-- tablet toc -->
+  
+    <div class="tablet-post-toc-mask">
+      <div class="tablet-post-toc">
+        <div class="post-toc-wrap border-box">
+  <div class="post-toc border-box">
+    <ol class="nav"><li class="nav-item nav-level-2"><a class="nav-link" href="#VBA%E5%BA%94%E7%94%A8%E4%B8%A4%E4%BE%8B%E4%B8%8E%E6%80%9D%E8%80%83"><span class="nav-number">1.</span> <span class="nav-text">VBA应用两例与思考</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#%E6%A1%88%E4%BE%8B1-VBA%E5%A6%82%E4%BD%95%E6%90%AD%E9%85%8Dwindows%E8%AE%A1%E5%88%92%E4%BB%BB%E5%8A%A1%E6%9D%A5%E5%AE%9E%E7%8E%B0%E8%87%AA%E5%8A%A8%E5%8C%96"><span class="nav-number">1.1.</span> <span class="nav-text">案例1 VBA如何搭配windows计划任务来实现自动化</span></a><ol class="nav-child"><li class="nav-item nav-level-4"><a class="nav-link" href="#%E8%83%8C%E6%99%AF"><span class="nav-number">1.1.1.</span> <span class="nav-text">背景</span></a></li><li class="nav-item nav-level-4"><a class="nav-link" href="#%E6%80%9D%E8%B7%AF%E5%88%86%E6%9E%90"><span class="nav-number">1.1.2.</span> <span class="nav-text">思路分析</span></a></li></ol></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E6%A1%88%E4%BE%8B2-VBA%E5%A6%82%E4%BD%95%E5%AE%9E%E7%8E%B0%E5%88%9B%E5%BB%BA%E6%9E%A2%E7%BA%BD%E5%88%86%E6%9E%90%E8%A1%A8%E5%B9%B6%E6%A0%BC%E5%BC%8F%E5%8C%964"><span class="nav-number">1.2.</span> <span class="nav-text">案例2 VBA如何实现创建枢纽分析表并格式化4</span></a><ol class="nav-child"><li class="nav-item nav-level-4"><a class="nav-link" href="#%E8%83%8C%E6%99%AF-1"><span class="nav-number">1.2.1.</span> <span class="nav-text">背景</span></a></li><li class="nav-item nav-level-4"><a class="nav-link" href="#%E5%85%B7%E4%BD%93%E5%AE%9E%E7%8E%B0"><span class="nav-number">1.2.2.</span> <span class="nav-text">具体实现</span></a></li></ol></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E6%95%B0%E6%8D%AE%E5%A4%84%E7%90%86%E7%9A%84%E5%8F%8D%E6%80%9D"><span class="nav-number">1.3.</span> <span class="nav-text">数据处理的反思</span></a></li></ol></li></ol>
+  </div>
+</div>
+
+      </div>
+    </div>
+  
+</main>
+
+
+
+
+
+<!-- common js -->
+
+<script src="/js/utils.js"></script>
+
+<script src="/js/header-shrink.js"></script>
+
+<script src="/js/back2top.js"></script>
+
+<script src="/js/toggle-theme.js"></script>
+
+<script src="/js/chinese-convert.js"></script>
+
+<script src="/js/code-block.js"></script>
+
+<script src="/js/main.js"></script>
+
+<script src="/js/libs/anime.min.js"></script>
+
+
+<!-- local search -->
+
+  
+<script src="/js/local-search.js"></script>
+
+
+
+<!-- lazyload -->
+
+  
+<script src="/js/lazyload.js"></script>
+
+
+
+<div class="">
+  <!-- home page -->
+  
+
+  <!-- post page -->
+  
+    <!-- post-helper -->
+    
+<script src="/js/post/post-helper.js"></script>
+
+
+    <!-- toc -->
+    
+      
+<script src="/js/post/toc.js"></script>
+
+    
+
+    <!-- copyright-info -->
+    
+
+    <!-- share -->
+    
+      
+<script src="/js/libs/qrcode.js"></script>
+
+      
+<script src="/js/post/share.js"></script>
+
+    
+  
+
+  <!-- categories page -->
+  
+
+  <!-- links page -->
+  
+
+  <!-- photos page -->
+  
+
+  <!-- tools page -->
+  
+</div>
+
+<!-- mermaid -->
+
+
+<!-- pjax -->
+
+
+
+</body>
+</html>
